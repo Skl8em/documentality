@@ -5,6 +5,9 @@
   // The rules are the template's, which MD013 (line length: one sentence per line makes a
   // line as long as its sentence) and MD024 (sections may share a name under different
   // parents) adjust, then the project's `markdown_rules` answer (.copier-answers.yml).
+  // `sembr-sentence-end` (markdownlint-rules/) is the template's Semantic Line Breaks rule:
+  // a break after each sentence, none inside a hyphenated word (README, "Line breaks").
+  // A project turns it off with `markdown_rules: {sembr-sentence-end: false}`.
   "config": {
     "default": true,
     "MD013": false,
@@ -17,8 +20,8 @@
   // Every Markdown file git does not ignore (so not .venv's).
   "globs": ["**/*.md"],
   "gitignore": true,
+  // The template's rule, then the project's `markdown_custom_rules` answer (.copier-answers.yml).
+  "customRules": ["./markdownlint-rules/sembr-sentence-end.cjs"],
   // The project's `markdown_exclude` answer (.copier-answers.yml).
-  "ignores": ["theorising/**", "phases/naive-sketch/**", "imagining/**", ".claude/**", "docsys/**", "**/blind-test/**", "**/weft-blindtest-round2/**", "**/node_modules/**"],
-  // The project's `markdown_custom_rules` answer (.copier-answers.yml).
-  "customRules": ["./docsys/src/docsys/markdownlint/sentence-per-line.js"]
+  "ignores": ["theorising/**", "phases/naive-sketch/**", "imagining/**", ".claude/**", "docsys/**", "**/blind-test/**", "**/weft-blindtest-round2/**", "**/node_modules/**", "phases/refoundation/phase-07-structuring-tutorial/ADR-023-tutorial-rewrite.md", "phases/refoundation/phase-08-refactor/ADR-025-governance-axis.md", "phases/refoundation/phase-09-tooling/ulid-identifiers.md", "phases/refoundation/phase-10-schema/README.md"]
 }
