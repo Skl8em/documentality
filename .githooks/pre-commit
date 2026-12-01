@@ -1,5 +1,10 @@
 #!/bin/sh
-# Documentation gate — runs every check listed in docsys.yaml (scripts/check.py).
+# The gate: `just check`, which CI runs too (justfile; the documentation checks are
+# project.just's project-test, driven by docsys.yaml).
 # Opt in once with:  git config core.hooksPath .githooks
-# check.py uses the pinned markdownlint (via the devShell or `nix develop`).
-exec python3 "$(git rev-parse --show-toplevel)/scripts/check.py"
+# The recipes run in the devShell, so enter it unless already inside.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+if [ "${TOOLS_DEVSHELL:-}" = 1 ]; then
+    exec just check
+fi
+exec nix develop --command just check
