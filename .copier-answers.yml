@@ -1,0 +1,37 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: v0.3.0
+_src_path: https://github.com/Skl8em/tools.git
+ci: true
+ci_full_history: true
+ci_submodules: true
+copyright_holder: Benjamin Claverie
+forge: github
+languages:
+- python
+- markdown
+license: GPL-3.0-or-later
+markdown_custom_rules:
+- ./docsys/src/docsys/markdownlint/sentence-per-line.js
+markdown_exclude:
+- theorising/**
+- phases/naive-sketch/**
+- imagining/**
+- .claude/**
+- docsys/**
+- '**/blind-test/**'
+- '**/weft-blindtest-round2/**'
+- '**/node_modules/**'
+markdown_rules:
+    MD025: true
+    MD033: false
+    MD041: true
+    MD060: false
+project_name: documentality
+python_exclude:
+- docsys
+- scripts
+- tools
+python_min: '3.11'
+python_skeleton: false
+python_tests: false
+tools_flake: github:Skl8em/tools

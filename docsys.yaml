@@ -61,7 +61,7 @@ register:
 #    progress on a feature branch is not blocked.
 # The rule needs the anchor in the checked-out history: CI must fetch it in full.
 paired_change:
-  since: 092e87bb56b30a7b3d558d1c864a5f57c355f909
+  since: ce28b8b02c3290a297db3f6e68cc236357c561e5
   mechanism: [scripts/, schema/, docsys.yaml]
   understanding: [writing/, structuring/, operationalizing/, codifying/, steering/ARCHITECTURE.md]
   exempt: [scripts/test_]
