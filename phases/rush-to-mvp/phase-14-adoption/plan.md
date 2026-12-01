@@ -78,6 +78,7 @@ The blocking rule of the [Phase 12 plan](../../refoundation/phase-12-codifying/p
 | 4 | Adopter frontmatter when the vocabulary changes | out of the era |
 | 5 | `weft`'s functions and provenance map | blocks ws4 |
 | 6 | Working across two repositories | settled by ws2 |
+| 7 | The line-break convention: ADR-021 and the gate | waits on the owner |
 
 ## Verification / definition of done
 
