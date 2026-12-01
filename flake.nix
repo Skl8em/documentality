@@ -3,7 +3,7 @@
 {
   description = "documentality";
 
-  inputs.tools.url = "git+file:///Users/bnc/Documents/Projects/tools";
+  inputs.tools.url = "github:Skl8em/tools";
 
   outputs =
     { tools, ... }:

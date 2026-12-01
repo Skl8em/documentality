@@ -26,17 +26,17 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796104217,
-        "narHash": "sha256-g0SNq3lnl/d+Wo9pThgUTwAgIpIJ0XdxYFbDbpG5z5s=",
-        "ref": "refs/heads/main",
-        "rev": "10b4f8e8b7e86ce8c98ec3baf5338d3d2911fea6",
-        "revCount": 25,
-        "type": "git",
-        "url": "file:///Users/bnc/Documents/Projects/tools"
+        "lastModified": 1796104351,
+        "narHash": "sha256-uaC+rqJVWEGsq3FBXe5W7AE9X2T0mdoMfC6DwWG22Pg=",
+        "owner": "Skl8em",
+        "repo": "tools",
+        "rev": "8074bd371c9c130a9a27ad1a118d6d86149a50e7",
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "file:///Users/bnc/Documents/Projects/tools"
+        "owner": "Skl8em",
+        "repo": "tools",
+        "type": "github"
       }
     }
   },
