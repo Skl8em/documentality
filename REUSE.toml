@@ -42,7 +42,6 @@ path = [
   "schema/**",
   "docsys.yaml",
   ".markdownlint-cli2.jsonc",
-  ".markdownlint.jsonc",
   ".gitignore",
   ".vscode/**",
   ".claude/**",
