@@ -17,21 +17,17 @@ Rewrite it, never append, when the next thing to do changes.
 
 Last updated: 2026-12-02, the tools template at v0.5.0 (rumdl) waits on `adopt-tools-0.5` in both repositories, ws2's `switch` track waits to be combined with the adoption.
 
-## Three things this phase must not forget
+## Two things this phase must not forget
 
 1. **Merge `adopt-tools-0.5` into `ph14-adoption` when the plan is finished, in the engine first, then here.**
    It supersedes `adopt-tools-0.4` (it is stacked on it), so merge only `adopt-tools-0.5`.
    It moves both repositories to version 0.5.0 of the tools template: rumdl replaces markdownlint-cli2 as the Markdown gate, and the convention is strict again (one sentence per line, no break inside a sentence), which is what [ADR-021](../../refoundation/phase-06-refoundation/ADR-021-line-breaks.md) says.
-   The engine's branch is pushed and green.
-   This repository's branch is red on 40 rumdl findings, left unfixed because `rumdl --fix` mangles text and rewrites sealed records: 20 line-anchor links (`#L27`) in `steering/external-review/external-review.md`, 8 placeholder `…` links in two `template.md` files, 12 line-break findings.
-   Settling them is the owner's call (exclude, disable a rule, or edit by hand with a reseal for the sealed ones).
+   Both branches are pushed with CI green.
+   The engine's markdownlint rule `sentence-per-line` and the gate's `markdownlint` and `editor-markdownlint` checks are already removed on them.
+   Settings that differ from the template's defaults, and why: MD076 is off (the two pinned rumdl versions disagree on it), MD051 and MD057 are disabled by an inline comment in three files, and two more sealed records are excluded from the lint.
    Do not merge it unasked.
-2. **Remove `docsys/src/docsys/markdownlint/sentence-per-line.js`** once `adopt-tools-0.5` is merged: it is the engine's markdownlint rule for the strict convention, and rumdl's MD013 now checks that.
-   Nothing loads it after the merge (`markdown_custom_rules` is gone from the template).
-   In the engine, `grep -ril markdownlint` finds what refers to it: `src/docsys/config.py`, `tests/test_sentence_per_line.py`, `tests/test_config.py`, its README; read them before deleting, since the engine may still need the rule's name or mapping for other projects.
-
-3. **Close ADR-021's [open point 7](open-points.md)** when item 1 is merged: the gate now enforces what the ADR states, so the point is resolved by the merge, not by a new ADR.
-   The four sealed records excluded since 0.4.0 stay as they are until the owner re-seals them or decides they stay as written.
+2. **Close ADR-021's [open point 7](open-points.md)** when item 1 is merged: the gate then enforces what the ADR states, so the merge resolves it, not a new ADR.
+   The six sealed records excluded from the lint (four since 0.4.0, two since 0.5.0) stay as they are until the owner re-seals them or decides they stay as written.
 
 ## Where the work stands
 
@@ -41,7 +37,7 @@ Last updated: 2026-12-02, the tools template at v0.5.0 (rumdl) waits on `adopt-t
   Track `switch` (`ph14-ws2-tr5-switch`, tasks `ts1` to `ts7`, 23 commits, pushed in both repositories) is **not** merged.
   It was cut from 4c1db65, before the tools adoption, so it rewrites the same ground: `docsys.yaml`, the pre-commit hook, CI, the gate's account `codifying/gate.md`, `pyproject.toml`, the flake.
   Whether it merges cleanly is untested.
-- The engine (`docsys/`, submodule) is at df61634 on `ph14-adoption`, still on template v0.3.0; its update to v0.5.0 is on its own `adopt-tools-0.5` (cbf094d, pushed, green).
+- The engine (`docsys/`, submodule) is at df61634 on `ph14-adoption`, still on template v0.3.0; its update to v0.5.0 and the removal of its markdownlint rule are on its own `adopt-tools-0.5` (78659fe, pushed, green).
 
 ## Next action
 
@@ -57,8 +53,7 @@ Then ws1's remaining defects, then ws3, per [the plan](plan.md).
 
 ## Waits on the user
 
-- The fate of the 40 rumdl findings, and then the merge of `adopt-tools-0.5` (item 1 above), whenever they choose.
-- The sealed records' fate (item 3).
+- The merge of `adopt-tools-0.5` (item 1 above), whenever they choose, and the sealed records' fate (item 2).
 - The route for combining the `switch` track with the adoption (merge or rebase).
 - The word to push, at the close of ws2.
 - [Open point 5](open-points.md), `weft`'s functions and provenance map, which blocks ws4.
