@@ -21,6 +21,17 @@ markdown_exclude:
 - '**/node_modules/**'
 - phases/refoundation/phase-10-schema/content-hash-fixity.md
 - phases/refoundation/phase-10-schema/register-derived-constitutive.md
+- phases/refoundation/phase-09-tooling/README.md
+- phases/refoundation/phase-10-schema/adr-tiering.md
+- phases/refoundation/phase-10-schema/operationalizing-function.md
+- phases/refoundation/phase-11-tooling-hardening/closed-frontmatter-vocabulary.md
+- phases/refoundation/phase-11-tooling-hardening/unstarted-work-unnumbered.md
+- phases/refoundation/phase-11-tooling-hardening/yaml-source-generated-json.md
+- phases/refoundation/phase-12-codifying/codifying-function.md
+- phases/refoundation/phase-12-codifying/paired-change-rule.md
+- phases/refoundation/phase-12-codifying/paired-change-where-it-fails.md
+- phases/refoundation/phase-12-codifying/phase-ledger.md
+- phases/rush-to-mvp/phase-13-design/rush-to-mvp.md
 - phases/refoundation/phase-07-structuring-tutorial/ADR-023-tutorial-rewrite.md
 - phases/refoundation/phase-08-refactor/ADR-025-governance-axis.md
 - phases/refoundation/phase-09-tooling/ulid-identifiers.md
@@ -30,7 +41,8 @@ markdown_rules:
     MD033: false
     MD041: true
     MD060: false
-    MD076: false
+    MD076:
+      style: tight
 project_name: documentality
 python_exclude:
 - docsys

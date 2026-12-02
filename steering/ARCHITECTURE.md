@@ -31,12 +31,10 @@ The repo applies that claim to itself, which fixes three structural decisions.
    Each standing function is one root folder; the project's own governance (`steering`) and its intended-but-unbuilt work (`imagining`) are functions like any other; the frozen construction records are a bounded `project` provenance under `phases/`.
    The root declares `axis: provenance`, `dominant-community: contributor` (ADR-018, ADR-024).
    Folder names are the **gerund** of the activity (ADR-027).
-
 2. **The reader surface is generated, not a second tree.**
    The shelf gives each item one place; the user's reading order — by the functions served, by door, by whatever a reader needs — is *derived* from the catalogue, never hand-carved.
    The one tension that could arise, source (provenance) vs. surface (functions served), is dissolved by generation: we hand-maintain only the source.
    Because here contributor ≈ user, the source shelf doubles as an acceptable reading surface for now, so surface generation is deferred (`foundation.md` §6).
-
 3. **Governance is placed by the domain it governs, not by its register (ADR-025).**
    `steering` is not "the govern register"; it is the activity whose *domain is the project itself*, and like any activity it carries all three registers — `foundation` is its `know`, `CONTRIBUTING` its `do`, the ADR register its `govern`.
    A rule that binds the *user's* writing is product content (`writing/`); the same force binding *contribution to the project* is `steering/CONTRIBUTING.md`.
