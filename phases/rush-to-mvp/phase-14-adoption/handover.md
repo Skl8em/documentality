@@ -15,20 +15,23 @@ Where Phase 14 stands and what a new thread does first.
 It holds state, not history: what changed is in the commits, what was decided is in [Rulings](rulings.md) and [Open points](open-points.md).
 Rewrite it, never append, when the next thing to do changes.
 
-Last updated: 2026-12-02, the tools template at v0.4.0 waits on a branch, ws2's `switch` track waits to be combined with the adoption.
+Last updated: 2026-12-02, the tools template at v0.5.0 (rumdl) waits on `adopt-tools-0.5` in both repositories, ws2's `switch` track waits to be combined with the adoption.
 
-## Two things this phase must not forget
+## Three things this phase must not forget
 
-1. **Merge `adopt-tools-0.4` into `ph14-adoption` when the plan is finished.**
-   The branch is pushed and its CI is green (run 46750397924, commit d2a14a5).
-   It moves this repository to version 0.4.0 of the tools template: the template's Semantic Line Breaks rule replaces the strict sentence rule, 29 lines in 15 files were split, four sealed records are excluded from markdownlint.
-   It is deliberately not merged: tools work and adoption work go on there, and the project owner merges it when they resume work on these repositories.
+1. **Merge `adopt-tools-0.5` into `ph14-adoption` when the plan is finished, in the engine first, then here.**
+   It supersedes `adopt-tools-0.4` (it is stacked on it), so merge only `adopt-tools-0.5`.
+   It moves both repositories to version 0.5.0 of the tools template: rumdl replaces markdownlint-cli2 as the Markdown gate, and the convention is strict again (one sentence per line, no break inside a sentence), which is what [ADR-021](../../refoundation/phase-06-refoundation/ADR-021-line-breaks.md) says.
+   The engine's branch is pushed and green.
+   This repository's branch is red on 40 rumdl findings, left unfixed because `rumdl --fix` mangles text and rewrites sealed records: 20 line-anchor links (`#L27`) in `steering/external-review/external-review.md`, 8 placeholder `…` links in two `template.md` files, 12 line-break findings.
+   Settling them is the owner's call (exclude, disable a rule, or edit by hand with a reseal for the sealed ones).
    Do not merge it unasked.
-2. **Settle ADR-021** ([open point 7](open-points.md)).
-   [ADR-021](../../refoundation/phase-06-refoundation/ADR-021-line-breaks.md) says one sentence per line; the gate on `adopt-tools-0.4` enforces less (a break after each sentence, none inside a hyphenated word).
-   The owner decides, by one of two acts: a new ADR that supersedes ADR-021 (its `superseded-by` and reseal are deliberate, with `docsys seal --reseal`), or the engine's strict rule loaded again through `markdown_custom_rules` in `.copier-answers.yml`.
-   Until then the ADR states a convention the gate does not check.
-   The four excluded sealed records stay excluded until the owner re-seals them or decides they stay as written.
+2. **Remove `docsys/src/docsys/markdownlint/sentence-per-line.js`** once `adopt-tools-0.5` is merged: it is the engine's markdownlint rule for the strict convention, and rumdl's MD013 now checks that.
+   Nothing loads it after the merge (`markdown_custom_rules` is gone from the template).
+   In the engine, `grep -ril markdownlint` finds what refers to it: `src/docsys/config.py`, `tests/test_sentence_per_line.py`, `tests/test_config.py`, its README; read them before deleting, since the engine may still need the rule's name or mapping for other projects.
+
+3. **Close ADR-021's [open point 7](open-points.md)** when item 1 is merged: the gate now enforces what the ADR states, so the point is resolved by the merge, not by a new ADR.
+   The four sealed records excluded since 0.4.0 stay as they are until the owner re-seals them or decides they stay as written.
 
 ## Where the work stands
 
@@ -38,7 +41,7 @@ Last updated: 2026-12-02, the tools template at v0.4.0 waits on a branch, ws2's 
   Track `switch` (`ph14-ws2-tr5-switch`, tasks `ts1` to `ts7`, 23 commits, pushed in both repositories) is **not** merged.
   It was cut from 4c1db65, before the tools adoption, so it rewrites the same ground: `docsys.yaml`, the pre-commit hook, CI, the gate's account `codifying/gate.md`, `pyproject.toml`, the flake.
   Whether it merges cleanly is untested.
-- The engine (`docsys/`, submodule) is at df61634 on `ph14-adoption`, and itself still on template v0.3.0; its `copier update` to v0.4.0 is the one left from item 4 of the tools repository's `PLAN.md`.
+- The engine (`docsys/`, submodule) is at df61634 on `ph14-adoption`, still on template v0.3.0; its update to v0.5.0 is on its own `adopt-tools-0.5` (cbf094d, pushed, green).
 
 ## Next action
 
@@ -54,8 +57,8 @@ Then ws1's remaining defects, then ws3, per [the plan](plan.md).
 
 ## Waits on the user
 
-- The merge of `adopt-tools-0.4` (item 1 above), whenever they choose.
-- The ADR-021 decision (item 2 above), and the sealed records' fate.
+- The fate of the 40 rumdl findings, and then the merge of `adopt-tools-0.5` (item 1 above), whenever they choose.
+- The sealed records' fate (item 3).
 - The route for combining the `switch` track with the adoption (merge or rebase).
 - The word to push, at the close of ws2.
 - [Open point 5](open-points.md), `weft`'s functions and provenance map, which blocks ws4.
