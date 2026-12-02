@@ -24,10 +24,10 @@ Last updated: 2026-12-02, the tools template at v0.5.0 (rumdl) waits on `adopt-t
    It moves both repositories to version 0.5.0 of the tools template: rumdl replaces markdownlint-cli2 as the Markdown gate, and the convention is strict again (one sentence per line, no break inside a sentence), which is what [ADR-021](../../refoundation/phase-06-refoundation/ADR-021-line-breaks.md) says.
    Both branches are pushed with CI green.
    The engine's markdownlint rule `sentence-per-line` and the gate's `markdownlint` and `editor-markdownlint` checks are already removed on them.
-   Settings that differ from the template's defaults, and why: MD076 is off (the two pinned rumdl versions disagree on it), MD051 and MD057 are disabled by an inline comment in three files, and two more sealed records are excluded from the lint.
+   Settings that differ from the template's defaults: MD076 is `style = "tight"` (no blank line between list items; the default `consistent` gives different verdicts on the two pinned rumdl versions), MD051 and MD057 are disabled by an inline comment in three files, and thirteen more sealed records are excluded from the lint.
    Do not merge it unasked.
 2. **Close ADR-021's [open point 7](open-points.md)** when item 1 is merged: the gate then enforces what the ADR states, so the merge resolves it, not a new ADR.
-   The six sealed records excluded from the lint (four since 0.4.0, two since 0.5.0) stay as they are until the owner re-seals them or decides they stay as written.
+   The seventeen sealed records excluded from the lint (four since 0.4.0, thirteen since 0.5.0) stay as they are until the owner re-seals them or decides they stay as written.
 
 ## Where the work stands
 
@@ -37,7 +37,7 @@ Last updated: 2026-12-02, the tools template at v0.5.0 (rumdl) waits on `adopt-t
   Track `switch` (`ph14-ws2-tr5-switch`, tasks `ts1` to `ts7`, 23 commits, pushed in both repositories) is **not** merged.
   It was cut from 4c1db65, before the tools adoption, so it rewrites the same ground: `docsys.yaml`, the pre-commit hook, CI, the gate's account `codifying/gate.md`, `pyproject.toml`, the flake.
   Whether it merges cleanly is untested.
-- The engine (`docsys/`, submodule) is at df61634 on `ph14-adoption`, still on template v0.3.0; its update to v0.5.0 and the removal of its markdownlint rule are on its own `adopt-tools-0.5` (78659fe, pushed, green).
+- The engine (`docsys/`, submodule) is at df61634 on `ph14-adoption`, still on template v0.3.0; its update to v0.5.0 and the removal of its markdownlint rule are on its own `adopt-tools-0.5` (bb55d5a, pushed).
 
 ## Next action
 
