@@ -19,7 +19,6 @@ markdown_exclude:
 - '**/blind-test/**'
 - '**/weft-blindtest-round2/**'
 - '**/node_modules/**'
-- phases/refoundation/phase-09-tooling/README.md
 - phases/refoundation/phase-10-schema/content-hash-fixity.md
 - phases/refoundation/phase-10-schema/register-derived-constitutive.md
 - phases/refoundation/phase-07-structuring-tutorial/ADR-023-tutorial-rewrite.md
@@ -31,6 +30,7 @@ markdown_rules:
     MD033: false
     MD041: true
     MD060: false
+    MD076: false
 project_name: documentality
 python_exclude:
 - docsys
