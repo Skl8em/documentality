@@ -1,5 +1,5 @@
 # Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
-_commit: v0.5.0
+_commit: v0.6.0
 _src_path: https://github.com/Skl8em/tools.git
 ci: true
 ci_full_history: true
@@ -41,8 +41,6 @@ markdown_rules:
     MD033: false
     MD041: true
     MD060: false
-    MD076:
-      style: tight
 project_name: documentality
 python_exclude:
 - docsys
