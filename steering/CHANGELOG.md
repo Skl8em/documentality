@@ -16,6 +16,13 @@ History of the documentation system itself.
 Append-only; each entry is dated-fixed.
 Design rationale for each line lives in the matching ADR — listed in the register [`ADR.md`](ADR.md), written in full in its [`phases/`](../phases/README.md) folder.
 
+## [v4.0-alpha.46] — Markdown is linted by rumdl
+
+- **Changed:** the tools template moves to v0.5.0: `rumdl` replaces `markdownlint-cli2` as the Markdown gate, configured by `.rumdl.toml`, and the convention is the one ADR-021 states (one sentence per line, no break inside a sentence), which the gate now checks.
+  Findings were fixed by hand where the text could change; three sealed records, whose seal a line break would break, join the files excluded from the lint.
+- **Removed:** the gate's `markdownlint`, `editor-markdownlint-test` and `editor-markdownlint` entries and `scripts/editor_markdownlint.py` with its fixtures: the template's `lint` recipe runs rumdl, and the editor extension runs the devShell's binary instead of a bundled copy.
+- **Recorded, not done:** the engine's own markdownlint rule (`sentence-per-line.js`) and what refers to it are still in `docsys/`, to remove after this branch merges (the phase 14 handover, on `ph14-adoption`).
+
 ## [v4.0-alpha.45] — The engine writes what its checks verify
 
 - **Added:** four `docsys` commands for the author: `docsys id` mints a ULID, `docsys seal` writes a frozen record's `hash:`, `docsys rename` moves a file or folder and rewrites every relative link to it, and `docsys slugify` names each document after its slug; the reference is [`codifying/docsys-commands.md`](../codifying/docsys-commands.md).

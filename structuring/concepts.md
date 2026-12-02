@@ -79,8 +79,7 @@ The central discipline: **keep the derived state honest to its authoritative cha
 
 Coordinates engender trajectory: what **decides** freezes and is archived; what **commits** is re-issued in versions; what **describes** is maintained; what **proves** is re-run against preserved inputs.
 A record is never truly finished — an audit can requisition a note written to coordinate colleagues.
-(So do *not* pre-arm routine documents "for court": it destroys the innocence that would give them evidential value.)
-Retention defaults live in [`defaults.md`](defaults.md).
+(So do *not* pre-arm routine documents "for court": it destroys the innocence that would give them evidential value.) Retention defaults live in [`defaults.md`](defaults.md).
 
 ## In short
 

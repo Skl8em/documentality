@@ -12,6 +12,9 @@ reader: H+M
 status: stable
 ---
 
+<!-- rumdl-disable MD051 -->
+<!-- The `#L27` links point at lines of commit 236cce1, not at headings: GitHub resolves them in its plain view, rumdl cannot check them. -->
+
 This is an adversarial review of the whole project, taken on 2026-10-07 at commit `236cce1`, read through the integrative review `theorising/the_life_of_projects.md` added in that commit.
 It was written by an AI session (Claude Opus 5.5) at the maintainer's request, with the repository and the paper as its only inputs, so it is external to the project's history but not to its means of production.
 It decides nothing: each recommendation awaits a ruling by the maintainer, and the three flagged as rulings are listed in the closing section, *Candidate rulings*.

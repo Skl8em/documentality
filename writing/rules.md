@@ -27,8 +27,7 @@ They apply to every file except ephemeral working notes.
   Consequence: reviewers reject the file back to a split.
 
 - You **must** keep **terminology strict**: one term per concept, and document the domain's synonyms once.
-  (This is the single readability pattern promoted from recommendation to rule, because a machine reader — unlike an expert human — does not absorb silent variation.)
-  Consequence: inconsistent terminology is a blocking review comment.
+  (This is the single readability pattern promoted from recommendation to rule, because a machine reader — unlike an expert human — does not absorb silent variation.) Consequence: inconsistent terminology is a blocking review comment.
 
 - You **must** make every section **self-sufficient** enough to be read as an isolated chunk: no `reader: M` or `H+M` document may rely on cross-section anaphora ("as above", "this value") to be understood.
   Consequence: RAG returns a broken chunk; treated as a defect.
