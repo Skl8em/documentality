@@ -21,7 +21,7 @@ Design rationale for each line lives in the matching ADR — listed in the regis
 - **Changed:** the tools template moves to v0.5.0: `rumdl` replaces `markdownlint-cli2` as the Markdown gate, configured by `.rumdl.toml`, and the convention is the one ADR-021 states (one sentence per line, no break inside a sentence), which the gate now checks.
   Findings were fixed by hand where the text could change; two sealed records, whose seal a line break would break, join the files excluded from the lint, and MD076 (list item spacing) is off, because the two pinned rumdl versions disagree on it (0.3.5 in CI flags 16 lists that 0.3.4 on the Intel Mac accepts).
 - **Removed:** the gate's `markdownlint`, `editor-markdownlint-test` and `editor-markdownlint` entries and `scripts/editor_markdownlint.py` with its fixtures: the template's `lint` recipe runs rumdl, and the editor extension runs the devShell's binary instead of a bundled copy.
-- **Recorded, not done:** the engine's own markdownlint rule (`sentence-per-line.js`) and what refers to it are still in `docsys/`, to remove after this branch merges (the phase 14 handover, on `ph14-adoption`).
+- **Removed:** the engine's markdownlint rule `sentence-per-line` (MD100) and its tests, from `docsys/`: rumdl's MD013 checks the convention.
 
 ## [v4.0-alpha.45] — The engine writes what its checks verify
 
