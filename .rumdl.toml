@@ -1,0 +1,26 @@
+# Rendered from the tools template: change it there, then `copier update`.
+# Read by `just check` (rumdl, pinned by the devShell) and by the VS Code extension, which
+# runs the binary on the PATH (`rumdl.server.path` in .vscode/settings.json), so one version.
+#
+# The convention is one sentence per line, no break inside a sentence (README, "Line breaks"):
+# MD013 does it, in `sentence-per-line` mode, and `rumdl check --fix` joins and splits lines
+# to match. `line-length = 0` because a line is as long as its sentence.
+# MD024: sections may share a name under different parents.
+# MD076: no blank line between the items of a list; the default, `consistent`, gave different verdicts on rumdl 0.3.4 and 0.3.5.
+# The project's `markdown_exclude` and `markdown_rules` answers (.copier-answers.yml) follow.
+
+[global]
+exclude = ["theorising/**", "phases/naive-sketch/**", "imagining/**", ".claude/**", "docsys/**", "**/blind-test/**", "**/weft-blindtest-round2/**", "**/node_modules/**", "phases/refoundation/phase-10-schema/content-hash-fixity.md", "phases/refoundation/phase-10-schema/register-derived-constitutive.md", "phases/refoundation/phase-07-structuring-tutorial/ADR-023-tutorial-rewrite.md", "phases/refoundation/phase-08-refactor/ADR-025-governance-axis.md", "phases/refoundation/phase-09-tooling/ulid-identifiers.md", "phases/refoundation/phase-10-schema/README.md", "phases/refoundation/phase-09-tooling/README.md", "phases/refoundation/phase-10-schema/adr-tiering.md", "phases/refoundation/phase-10-schema/operationalizing-function.md", "phases/refoundation/phase-11-tooling-hardening/closed-frontmatter-vocabulary.md", "phases/refoundation/phase-11-tooling-hardening/unstarted-work-unnumbered.md", "phases/refoundation/phase-11-tooling-hardening/yaml-source-generated-json.md", "phases/refoundation/phase-12-codifying/codifying-function.md", "phases/refoundation/phase-12-codifying/paired-change-rule.md", "phases/refoundation/phase-12-codifying/paired-change-where-it-fails.md", "phases/refoundation/phase-12-codifying/phase-ledger.md", "phases/rush-to-mvp/phase-13-design/rush-to-mvp.md"]
+disable = ["MD033", "MD060"]
+extend-enable = ["MD025", "MD041"]
+
+[MD013]
+line-length = 0
+reflow = true
+reflow-mode = "sentence-per-line"
+
+[MD024]
+siblings-only = true
+
+[MD076]
+style = "tight"

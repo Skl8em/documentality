@@ -37,6 +37,9 @@ Let the reader extrapolate, and mark the cases it does not cover.>
 
 ## See also
 
+<!-- rumdl-disable MD057 -->
+<!-- `(…)` is the placeholder for the link the writer fills in. -->
 - Do the task → [how-to / guides](…)
 - Look up the facts → [reference](…)
 - The decision behind this → [ADR](…)
+<!-- rumdl-enable MD057 -->

@@ -46,7 +46,8 @@ A change touching three functions is not filed three times: its provenance is th
 ## Govern, and where it lives
 
 Governing is not a third place; it is a *face* every activity carries.
-A govern-document is placed by the **domain it governs**, not by its register: a rule binding the user's writing is product content (in the `writing` function); the same force binding contribution to the project is the project's governance. `steering` is simply the activity whose domain is the project itself, so it holds its own know/do/govern.
+A govern-document is placed by the **domain it governs**, not by its register: a rule binding the user's writing is product content (in the `writing` function); the same force binding contribution to the project is the project's governance.
+`steering` is simply the activity whose domain is the project itself, so it holds its own know/do/govern.
 
 A decision and the rule it installs are two documents, joined at the state/change seam below: the decision freezes with the effort that made it; the rule stays current with the activity it binds; the rule cites the decision.
 
@@ -78,8 +79,7 @@ The central discipline: **keep the derived state honest to its authoritative cha
 
 Coordinates engender trajectory: what **decides** freezes and is archived; what **commits** is re-issued in versions; what **describes** is maintained; what **proves** is re-run against preserved inputs.
 A record is never truly finished — an audit can requisition a note written to coordinate colleagues.
-(So do *not* pre-arm routine documents "for court": it destroys the innocence that would give them evidential value.)
-Retention defaults live in [`defaults.md`](defaults.md).
+(So do *not* pre-arm routine documents "for court": it destroys the innocence that would give them evidential value.) Retention defaults live in [`defaults.md`](defaults.md).
 
 ## In short
 

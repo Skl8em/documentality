@@ -44,7 +44,7 @@ Four reasons recur.
 3. **A generated input is verified before its consumers.**
    `schema-drift` runs before anything that loads `frontmatter-rules.json`.
 4. **A check's fixtures run before the corpus run they gate** — `frontmatter-parser`, `ulid-test`.
-   The sentence-per-line rule (MD100) is the exception for now: its fixtures moved with the rule into the engine, which ships it, and run in the engine's suite, not in this gate.
+   The line-break rule (`sembr-sentence-end`) is the exception for now: the tools template ships it, and its fixtures run in the template's suite, not in this gate.
    A green corpus says nothing if the check has stopped detecting anything, so proof that it still detects comes first.
 
 **The order is diagnostic, not protective.**
@@ -68,26 +68,24 @@ The fixtures being in the gate is the point, not tidiness.
 
 ## The environment it enters
 
-The gate runs only inside the Nix devShell, where `pyyaml`, the interpreter and `markdownlint-cli2` are the versions `flake.lock` pins.
+The gate runs only inside the Nix devShell, where `pyyaml`, the interpreter and `rumdl` are the versions `flake.lock` pins.
 Started outside it, the runner re-executes itself under `nix develop --command`, whatever the calling interpreter can import; without `nix`, it stops before any check, with an instruction.
-The pinned versions are not a preference but part of the contract: markdownlint's version is part of the contract with the custom rule it loads, and a `pyyaml` from an unrelated environment could read a frontmatter differently.
+The pinned versions are not a preference but part of the contract: rumdl's version decides which lines are findings, and a `pyyaml` from an unrelated environment could read a frontmatter differently.
 So the gate never goes green on versions other than the pinned ones; a fixture in `scripts/test_check.py` shows it refusing to run on a path without `nix`.
 
-The editor lints Markdown as well, through its markdownlint extension, and that extension cannot be pointed at the devShell's binary: it runs the `markdownlint-cli2` it bundles.
-`editor-markdownlint` (`scripts/editor_markdownlint.py`) compares the two on the machine it runs on, and fails when the extension bundles another version than the one `flake.lock` pins, or when two copies of it are installed.
-It runs last, because it judges this machine's editor and not the corpus; where VS Code has no extensions (CI) it passes and says there is nothing to compare.
-[`environment.md`](../steering/environment.md) names the release of the extension that matches the flake.
+The editor lints Markdown as well, through the `rvben.rumdl` extension, which runs the `rumdl` on the PATH (`rumdl.server.path` in `.vscode/settings.json`): inside the devShell that is the gate's binary, so no check compares versions, and outside it the extension fails instead of using another copy.
+The gate does not lint Markdown itself: the template's `lint` recipe runs rumdl before `docsys check`.
 
 ## The output contract
 
 Each check is announced by a `=== name ===` header, flushed before the check runs.
 When the output is a pipe — which is how CI and any agent see it — an unflushed header would arrive after the check's own lines and misattribute them; the runner fixes it and `runner` guards it.
 Each failure line names the file, the rule and, after `fix:`, the edit that clears it.
-The fixtures of `frontmatter_lint.py`, `ulid_check.py`, `paired_change.py`, `slug_check.py`, `linkcheck.py`, `hash_check.py` and `editor_markdownlint.py` enforce the `fix:` clause: each builds its messages in a pure function, so a case can fail a message that lacks one.
+The fixtures of `frontmatter_lint.py`, `ulid_check.py`, `paired_change.py`, `slug_check.py`, `linkcheck.py`, and `hash_check.py` enforce the `fix:` clause: each builds its messages in a pure function, so a case can fail a message that lacks one.
 Two are not covered: the drift message of `generate_schema.py --check`, which states its fix (`Run … and commit the result`) but not under the marker and has no fixture, and the runner's own messages; [technical debt](../steering/technical-debt.md) records both.
 
 The editor reads the same output.
-VS Code's task `docs: run the gate` ([`.vscode/tasks.json`](../.vscode/tasks.json)) runs the gate through two problem matchers, which put each failure in the Problems pane on the file it names: one reads a line that carries a line number, `path:line[:column]` (bare, as `markdownlint-cli2` prints it, indented by two spaces, or after `PHASE STATE:` or `PHASE LEDGER:`); the other, a line that names a file only, `path  message` indented by two spaces or after the same two prefixes, which VS Code would otherwise drop.
+VS Code's task `docs: run the gate` ([`.vscode/tasks.json`](../.vscode/tasks.json)) runs the gate through two problem matchers, which put each failure in the Problems pane on the file it names: one reads a line that carries a line number, `path:line[:column]` (bare, as `rumdl` prints it, indented by two spaces, or after `PHASE STATE:` or `PHASE LEDGER:`); the other, a line that names a file only, `path  message` indented by two spaces or after the same two prefixes, which VS Code would otherwise drop.
 So the shape of a line is part of the contract: a failure on a file starts with its path in one of those forms, and no other line may, a green summary least of all.
 `problem-matcher` (`scripts/test_problem_matcher.py`) runs both patterns over lines of every check's shape, after `runner`.
 A `paired-change` finding names commits, not files, and stays out of the Problems pane.
@@ -103,7 +101,7 @@ What is this repository's is the configuration, `paired_change:` in `docsys.yaml
 - **`docsys.yaml` is mechanism** since Phase 12 T6: it decides what the gate runs and where the rule bites, so a change to it is a change to the tooling.
   That includes moving `since`, which accepts a commit and so needs an account like any other change.
 - **The phase ledger is kept out of `docsys.yaml`** for that reason: it lives in `steering/phases.yaml`, `phases.ledger` points at it, and a phase transition is a ruling the roadmap explains, not a change to the tooling.
-- **The markdownlint rule is no longer in this repository**, so a change to it is a change to the engine, paired there with its account.
+- **Markdown linting is not in this repository's gate**: `just lint` runs rumdl, configured by `.rumdl.toml`, which the tools template renders.
 - **The hook is opt-in**, so a clone that has not opted in meets a violation only in CI, after the commit exists; CI fetches the full history, since an anchor it cannot reach is an error.
 
 ## Where the project is: the ledger and the phase-state check
@@ -126,7 +124,7 @@ Starting a phase is one edit to the ledger, and the gate then names every place 
   It checks structure — frontmatter, links, identifiers, fixity seals, one-sentence-per-line — not whether a document's force is the right one, or its claims true.
 - **That a fix is correct**, only that one is stated.
 - **What lies outside the documents.**
-  `.claude/`, the agent's own configuration and skills, is not documentation: the frontmatter linter and markdownlint skip it, and the contributing rules a skill applies are written in [`CONTRIBUTING.md`](../steering/CONTRIBUTING.md), which the gate does check.
+  `.claude/`, the agent's own configuration and skills, is not documentation: the frontmatter linter and rumdl skip it, and the contributing rules a skill applies are written in [`CONTRIBUTING.md`](../steering/CONTRIBUTING.md), which the gate does check.
 - **That the checks cover what matters.**
   The gate can only be as broad as the list; a whole class of failure with no check is invisible to it.
   The paired-change check above exists because one such class, the tooling changing unexplained, went unseen twice.

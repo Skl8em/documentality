@@ -47,8 +47,7 @@ Only one program reads the JSON today, `frontmatter_lint.py`, and it already req
 No Node consumer of the schema exists; the one custom rule, `sentence-per-line.js`, is pure regex and never reads it.
 The dependency-free reader is a capability kept in reserve, not one in use.
 The case for a YAML *source* stands on its own; the case for a second, generated file rests on a reader that has not appeared, and is the pipeline's weakest joint.
-[Medium confidence: this reads the repository as it is now.]
-ADR-037 rules that the JSON **stays for now**, because the reader it is kept for — a generator, or a non-Python tool reading the schema — does not exist yet, and because keeping costs one green check.
+[Medium confidence: this reads the repository as it is now.] ADR-037 rules that the JSON **stays for now**, because the reader it is kept for — a generator, or a non-Python tool reading the schema — does not exist yet, and because keeping costs one green check.
 The answer lapses when the design of the agent machinery closes with no non-Python reader — in practice, at the end of the rush to MVP — or when the drift check fails for any reason other than a forgotten regeneration; collapsing to one file, loaded through the strict loader, would then remove the drift check and the whole class of failure it guards.
 The cross-package API proposed in [`imagining/multi-ecosystem-distribution.md`](../imagining/multi-ecosystem-distribution.md) has every package load the YAML methodology unchanged, which weakens the JSON's case further.
 The project owner ruled on 2026-10-20 that `schema/` retires with `scripts/` when this repository's gate becomes `docsys check`, by an ADR that supersedes ADR-037 ([Phase 14 plan](../phases/rush-to-mvp/phase-14-adoption/plan.md), *Rulings*); until then ADR-037 stands.

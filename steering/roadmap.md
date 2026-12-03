@@ -76,14 +76,12 @@ Changing the plan is a recorded decision, not a silent edit — but a *sequencin
   An external review (2026-10-07, [`external-review/`](external-review/external-review.md)) found twelve phases of apparatus for the project's consistency with itself and no reader other than its author.
   The project owner ruled on 2026-10-09 to close Phase 12, and Phase I with it, and to spend the next era on two deliverables: adoption by an external project, and the agent kit.
   The life-cycle phase, placed before deployment on 2026-10-07, is parked; the cost named then — that deployment is what the project most needs to move on — is the reason.
-
 - **The insertion of a life-cycle phase before deployment** — recorded by this edit, the [Phase-12 plan](../phases/refoundation/phase-12-codifying/plan.md), and the changelog entry.
   Phase 12's closure rule — a closed phase's README `done`, its records sealed — met an inventory far larger than planned: the naive-sketch era, which ADR-031 leaves unsealed on purpose, a closed phase's README still `in-progress`, draft plans in three closed phases.
   Reviewing why showed the gap is upstream of the tooling: `status` is the one required field with no theoretical root, it carries three different state machines, the seal cannot tell an annotation from an edit, and the lifecycle tutorial planned since Phase 07 was never written.
   The project owner ruled on 2026-10-07 to give the question its own phase rather than a workstream in Phase 12, so Phase 12 closes on what it set out to do, and to place it before deployment.
   That placement has a cost the project owner named: deployment, and the external readers it brings, are what the project most needs in order to move on.
   Both are unnumbered, so changing their order is one edit to the ledger and this table.
-
 - **The addition of a phase ledger to Phase 12 (T6)** — recorded by this edit, the [Phase-12 plan](../phases/refoundation/phase-12-codifying/plan.md), and the changelog entry.
   The current phase was implied in a dozen places — the roadmap's markers and `phase:`, the phases index, the root README, `foundation.md`, the folders, the register — and nothing tied them together, which is why Phases 10 and 11 each closed with some of them stale.
   Phase 12 now declares it once, in a ledger, and the gate verifies the rest against it; the forward-numbering check briefly planned for T3 is subsumed by it.

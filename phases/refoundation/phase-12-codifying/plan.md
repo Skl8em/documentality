@@ -41,7 +41,9 @@ Its own chain diagram —
 theorising → operationalizing → structuring / writing → designing → IT tools
 ```
 
-— has a fourth downstream link, "IT tools," that has never had a folder, a provenance owner, or an account of its own reasoning. `scripts/`, `schema/`, and the gate are real apparatus, argued nowhere, owned by no function. `operationalizing/view.md`'s own closing line says as much: the check that a coordinate holds "live[s] in the IT tools (the frontmatter linter) — not here."
+— has a fourth downstream link, "IT tools," that has never had a folder, a provenance owner, or an account of its own reasoning.
+`scripts/`, `schema/`, and the gate are real apparatus, argued nowhere, owned by no function.
+`operationalizing/view.md`'s own closing line says as much: the check that a coordinate holds "live[s] in the IT tools (the frontmatter linter) — not here."
 
 ## Workstreams
 
@@ -57,7 +59,8 @@ theorising → operationalizing → structuring / writing → designing → IT t
 Within T1, (a) before (c): the community map decides how the fiches are divided, so writing them first would fix the split by accident.
 (b) can run beside (a), and must finish before (c) so the fiches describe the seam as it is, not as it was.
 T1 before T2: writing Phase 11's backlogged ADRs is easier once the shelf they'd naturally reference (`codifying`) exists.
-T4 can run beside T2. It was planned before T3, as the natural first exercise of the pairing rule; T3 landed first, so T4 is now the rule's first real use, and each of its commits is checked.
+T4 can run beside T2.
+It was planned before T3, as the natural first exercise of the pairing rule; T3 landed first, so T4 is now the rule's first real use, and each of its commits is checked.
 T3 is the last piece of mechanism: it needs T1's shelf to name as an acceptable pairing, and it is the check this phase should itself be unable to fail.
 T6 is also mechanism, and can run beside T4: it reads `docsys.yaml` and the roadmap, not the fiches, and both come before T3.
 T6 must land before T5, which becomes largely "flip the ledger and fix what the gate flags".

@@ -18,7 +18,7 @@ Follow this to get the environment; the reasoning is in the Phase-09 [`plan.md`]
 ## Prerequisites
 
 - **Nix** with flakes enabled (`experimental-features = nix-command flakes`).
-- Nothing else: the shell provides `markdownlint-cli2`, `nodejs`, `python3` with `pyyaml`, and `uv`.
+- Nothing else: the shell provides `rumdl`, `python3` with `pyyaml`, and `uv`.
   Run everything below inside it; a tool of the same name installed elsewhere on the machine is not the pinned one.
 
 ## Enter the shell
@@ -35,11 +35,11 @@ If you use **direnv** (with `nix-direnv`), the committed [`../.envrc`](../.envrc
 ## Run the checks
 
 ```sh
-python3 scripts/check.py     # the full gate: markdownlint + frontmatter + ULID + links
+python3 scripts/check.py     # the full gate: frontmatter + ULID + links
 ```
 
 Our own validators under [`../scripts/`](../scripts/) are Python, and every one that reads frontmatter parses it as real YAML with `pyyaml`, pinned in the shell next to its interpreter.
-`markdownlint-cli2` needs the shell too (it is a Node binary), because its version is part of the contract with our custom rules.
+`rumdl` needs the shell too, because its version decides which lines are findings.
 `check.py` never runs from a stray global copy: started outside the shell, it re-runs itself under `nix develop`, and without nix it fails rather than run on other versions.
 
 In VS Code, the task `docs: run the gate` (*Terminal › Run Task*) runs the same command and puts each failure in the Problems pane, on the file and line it names.
@@ -79,18 +79,8 @@ basedpyright turns Pylance's own checking off.
 
 ## Lint Markdown in the editor
 
-The markdownlint extension (`DavidAnson.vscode-markdownlint`) reads the same configuration and custom rule as the gate, but cannot run the devShell's `markdownlint-cli2`: it runs the copy it bundles.
-So the extension is held at the release that bundles the version `flake.lock` pins, today **0.59.0**, which bundles `markdownlint-cli2` 0.17.2:
-
-```sh
-"/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" \
-  --install-extension davidanson.vscode-markdownlint@0.59.0 --force
-```
-
-(`code`, if it is on your `PATH`.)
-Installing a given version pins the extension: VS Code stops updating it.
-The pin is VS Code's, not the project's, so it applies to every folder you open.
-The gate's `editor-markdownlint` check fails when the extension bundles another version than the flake's, and names both; the `dependencies` of an extension release's `package.json` say which `markdownlint-cli2` it bundles.
+The `rvben.rumdl` extension reads `.rumdl.toml`, as the gate does, and runs the `rumdl` on the PATH (`rumdl.server.path` is `rumdl` in `.vscode/settings.json`).
+Inside the devShell, for instance through direnv, that is the binary the gate runs; outside it the extension fails visibly instead of running another version.
 
 ## Update the toolchain
 
@@ -100,11 +90,10 @@ Bumping a tool is a deliberate, reviewed act — not a side effect of a global u
 nix flake update            # bump nixpkgs (and thus the pinned tools)
 ```
 
-Commit the changed `flake.lock` in its own change, and re-run the checks, especially the markdown lint — a `markdownlint-cli2` major bump can shift the custom-rule API.
-If `markdownlint-cli2` moves, `editor-markdownlint` then fails until the extension is moved to the release that bundles the new version.
+Commit the changed `flake.lock` in its own change, and re-run the checks, especially the markdown lint: a new `rumdl` can change which lines are findings.
 
 ## Why pinned per project (not home-manager)
 
-Because the linter runs **custom rules we author and maintain**, the binary version is part of their contract: a rule written today can silently break under a future major.
-Freezing `markdownlint-cli2` in this repo's `flake.lock` keeps that contract stable and decoupled from unrelated environment updates.
+Because the linter's version decides which lines are findings — rumdl's sentence rule gave 24 wrong verdicts on the tools template's 41-case fixture in 0.1.94 and 5 in 0.3.x — the binary version is part of the gate's behaviour.
+Freezing `rumdl` in this repo's `flake.lock` keeps that behaviour stable and decoupled from unrelated environment updates.
 A project with only default linting would not need this — pin when the exact version is part of the behaviour you want to freeze.

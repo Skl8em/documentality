@@ -16,6 +16,13 @@ History of the documentation system itself.
 Append-only; each entry is dated-fixed.
 Design rationale for each line lives in the matching ADR — listed in the register [`ADR.md`](ADR.md), written in full in its [`phases/`](../phases/README.md) folder.
 
+## [v4.0-alpha.46] — Markdown is linted by rumdl
+
+- **Changed:** the tools template moves to v0.5.0: `rumdl` replaces `markdownlint-cli2` as the Markdown gate, configured by `.rumdl.toml`, and the convention is the one ADR-021 states (one sentence per line, no break inside a sentence), which the gate now checks.
+  Findings were fixed by hand where the text could change; thirteen sealed records, whose seal a line break or a blank line would break, join the files excluded from the lint, and MD076 (list item spacing) is on with `style = "tight"`: no blank line between the items of a list (six unsealed files fixed).
+- **Removed:** the gate's `markdownlint`, `editor-markdownlint-test` and `editor-markdownlint` entries and `scripts/editor_markdownlint.py` with its fixtures: the template's `lint` recipe runs rumdl, and the editor extension runs the devShell's binary instead of a bundled copy.
+- **Removed:** the engine's markdownlint rule `sentence-per-line` (MD100) and its tests, from `docsys/`: rumdl's MD013 checks the convention.
+
 ## [v4.0-alpha.45] — The engine writes what its checks verify
 
 - **Added:** four `docsys` commands for the author: `docsys id` mints a ULID, `docsys seal` writes a frozen record's `hash:`, `docsys rename` moves a file or folder and rewrites every relative link to it, and `docsys slugify` names each document after its slug; the reference is [`codifying/docsys-commands.md`](../codifying/docsys-commands.md).
@@ -433,7 +440,10 @@ The naming convention is kept **open**, with tools both ways — `scripts/slugif
 ## [v4.0-alpha.5] — roadmap: insert Phase 09 (tooling), renumber
 
 - **Changed:** the roadmap gains **Phase 09 — Tooling** (unified markdownlint sharing one ruleset between CLI and the VSCode extension; a *safe-starter* frontmatter-lint harness; ULID + slug identifiers replacing the sequential counts, with minting and verification).
-  The former schema-reconciliation phase becomes **Phase 10**, and design-of-Phase-II becomes **Phase 11**; the *refoundation* era now spans phases 06–10. Tooling is placed *before* the schema so the lint harness makes Phase 10 efficient. A detailed plan lives in [`phases/refoundation/phase-09-tooling/plan.md`](../phases/refoundation/phase-09-tooling/plan.md). Frozen records from earlier phases keep their-time phase numbers; the live plan and governance docs are renumbered.
+  The former schema-reconciliation phase becomes **Phase 10**, and design-of-Phase-II becomes **Phase 11**; the *refoundation* era now spans phases 06–10.
+  Tooling is placed *before* the schema so the lint harness makes Phase 10 efficient.
+  A detailed plan lives in [`phases/refoundation/phase-09-tooling/plan.md`](../phases/refoundation/phase-09-tooling/plan.md).
+  Frozen records from earlier phases keep their-time phase numbers; the live plan and governance docs are renumbered.
 
 ## [v4.0-alpha.4] — refounded vocabulary, the twelve forces, and the gerund shelf (Phase 08 complete)
 

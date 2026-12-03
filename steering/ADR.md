@@ -69,7 +69,8 @@ Rows 036–038 record decisions Phase 11 took on 2026-09-15, 2026-09-17 and 2026
 The ordinal in the `#` column is a **generated display number** (ADR-028): a record's identity is the ULID in its frontmatter (`id`), not a stored count.
 New records keep `<slug>.md` filenames; older rows keep their `ADR-NNN` names for now (the naming convention is open — see the technical-debt tracker).
 
-**One demotion, in Phase 10.** ADR-019 (restart strategy: front-end first, reorg in Phase 08) left this register under the receivability test (ADR-032): it sequenced a plan, and once executed it obliges nobody.
+**One demotion, in Phase 10.**
+ADR-019 (restart strategy: front-end first, reorg in Phase 08) left this register under the receivability test (ADR-032): it sequenced a plan, and once executed it obliges nobody.
 Its record stays frozen and unedited at [`phases/refoundation/phase-06-refoundation/ADR-019-restart.md`](../phases/refoundation/phase-06-refoundation/ADR-019-restart.md) — a demoted decision was still taken — and the plan content it carried is held by [`roadmap.md`](roadmap.md).
 The ordinal 019 is retired rather than reused: the numbers are generated display labels, so the gap costs nothing and every existing reference still resolves.
 

@@ -1,17 +1,16 @@
 # Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
-_commit: v0.3.0
+_commit: v0.7.0
 _src_path: https://github.com/Skl8em/tools.git
 ci: true
 ci_full_history: true
 ci_submodules: true
+config_license: CC0-1.0
 copyright_holder: Benjamin Claverie
 forge: github
 languages:
 - python
 - markdown
 license: GPL-3.0-or-later
-markdown_custom_rules:
-- ./docsys/src/docsys/markdownlint/sentence-per-line.js
 markdown_exclude:
 - theorising/**
 - phases/naive-sketch/**
@@ -21,12 +20,30 @@ markdown_exclude:
 - '**/blind-test/**'
 - '**/weft-blindtest-round2/**'
 - '**/node_modules/**'
+- phases/refoundation/phase-10-schema/content-hash-fixity.md
+- phases/refoundation/phase-10-schema/register-derived-constitutive.md
+- phases/refoundation/phase-09-tooling/README.md
+- phases/refoundation/phase-10-schema/adr-tiering.md
+- phases/refoundation/phase-10-schema/operationalizing-function.md
+- phases/refoundation/phase-11-tooling-hardening/closed-frontmatter-vocabulary.md
+- phases/refoundation/phase-11-tooling-hardening/unstarted-work-unnumbered.md
+- phases/refoundation/phase-11-tooling-hardening/yaml-source-generated-json.md
+- phases/refoundation/phase-12-codifying/codifying-function.md
+- phases/refoundation/phase-12-codifying/paired-change-rule.md
+- phases/refoundation/phase-12-codifying/paired-change-where-it-fails.md
+- phases/refoundation/phase-12-codifying/phase-ledger.md
+- phases/rush-to-mvp/phase-13-design/rush-to-mvp.md
+- phases/refoundation/phase-07-structuring-tutorial/ADR-023-tutorial-rewrite.md
+- phases/refoundation/phase-08-refactor/ADR-025-governance-axis.md
+- phases/refoundation/phase-09-tooling/ulid-identifiers.md
+- phases/refoundation/phase-10-schema/README.md
 markdown_rules:
     MD025: true
     MD033: false
     MD041: true
     MD060: false
 project_name: documentality
+prose_license: CC-BY-SA-4.0
 python_exclude:
 - docsys
 - scripts

@@ -84,8 +84,7 @@ Both readers hit the roadmap case: a future capability names an activity with no
 
 Plan: an **intended** activity (A2) has a provenance too — a *planned/roadmap* one.
 Its material (a design note, a "future work" `propose` record) lives with the steering/roadmap activity until the activity starts, then migrates.
-Intended activities get a home, not "nowhere."
-(A2 → A7 are one thread.)
+Intended activities get a home, not "nowhere." (A2 → A7 are one thread.)
 
 ### A8. Step 4 assumes greenfield; most real projects arrive already split — **accept (top priority)**
 

@@ -86,7 +86,8 @@ The custom rule is a plain JS module referenced from the config; the editor exte
 
 ### The two special rules
 
-**Title in frontmatter, no body H1.** Built-in rules do most of this by configuration:
+**Title in frontmatter, no body H1.**
+Built-in rules do most of this by configuration:
 
 - `MD025` (single-title/heading) with `front_matter_title` set to a regex matching the YAML `title:` key — this makes markdownlint treat the frontmatter title *as* the document title, so any `# …` in the body is flagged as a second title.
 - `MD041` (first-line-heading) with the same `front_matter_title` — satisfied by the frontmatter title, so a document is not required to open with `#`.

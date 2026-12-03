@@ -35,8 +35,11 @@ Delete these comments once filled in.
 
 ## Where to go next (routing)
 
+<!-- rumdl-disable MD057 -->
+<!-- `(…)` is the placeholder for the link the writer fills in. -->
 - Learn it step by step → [tutorial](…)
 - Do a specific task → [how-to / guides](…)
 - Understand the why → [explanation / architecture](…)
 - Look up a fact → [reference](…)
 - Contribute → [CONTRIBUTING](…)
+<!-- rumdl-enable MD057 -->
