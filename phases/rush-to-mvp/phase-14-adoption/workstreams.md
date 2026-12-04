@@ -44,7 +44,7 @@ Fixtures first, against a throwaway adopter repository built by the test — the
 2. **Strictness is configurable** — see *Strictness* in the [rulings](rulings.md).
 3. The `register`, `paired_change` and `phases` sections of `docsys.yaml` become optional, and their checks run only when configured.
 4. The root document is configurable, defaulting to `README.md`.
-5. `pyyaml` comes with the package, so Nix is optional; markdownlint and its custom rule stay available, opt-in, since they need Node.
+5. `pyyaml` comes with the package, so Nix is optional; a Markdown linter is the adopter's own, run as an opt-in tool.
 6. A `docsys` CLI: `docsys check` runs the configured gate, `docsys report` lists the documents not yet compliant.
    The schema ships inside the package.
 7. **The cross-package API is honoured from the start**, since every later package must read the same files ([`imagining/multi-ecosystem-distribution.md`](../../../imagining/multi-ecosystem-distribution.md)): `docsys.yaml` carries a format version, every finding carries a rule identifier beside its `fix:` clause, and the fixtures for the methodology's rules are data files (input documents and expected findings) rather than Python test code.
@@ -68,7 +68,7 @@ The steps still to take are walked in [Closing ws2](ws2-closing.md).
   One check does not: the ULID check walks every excluded folder and parses each Markdown file in it, and stops with a traceback on one that is not UTF-8; item 8 fixes it.
   A workspace need not be a git repository.
 - **Checks.**
-  Every check of `scripts/` that belongs to the engine is extracted, and each is stated case by case in `docsys/conformance/<check>.yaml`, which the package's tests run:
+  Every check of the old gate that belongs to the engine is the engine's, and each is stated case by case in `docsys/conformance/<check>.yaml`, which the package's tests run:
 
   | Check | Rules | Conformance file |
   | --- | --- | --- |
@@ -91,18 +91,22 @@ The steps still to take are walked in [Closing ws2](ws2-closing.md).
   They are listed in [`codifying/docsys-commands.md`](../../../codifying/docsys-commands.md) and explained in the engine's [fiche](https://github.com/Skl8em/docsys/blob/main/docs/author-tools.md); `migrate_ids.py`, which does not run, is kept in the engine's `legacy/`.
   A rewrite of a sealed record's links breaks its seal, so the tools list each record they rewrote with the command that renews it.
 - **Vocabulary.**
-  The engine ships the frontmatter vocabulary as `src/docsys/schema/frontmatter-rules.yaml` and reads it itself, without the generated JSON; the schema exists twice until the gate switches, and a test of the engine compares them.
+  The engine ships the frontmatter vocabulary as `src/docsys/schema/frontmatter-rules.yaml` and reads it itself, with nothing generated from it; it is the one vocabulary ([ADR-044](one-vocabulary-read-directly.md)).
   The engine classifies every status word as frozen or open, and its suite fails when the classification and the vocabulary disagree.
 - **Types.**
   Every function, tests included, is checked by basedpyright and ruff from the test suite and from the editor at the same versions.
 - **Opt-in tools.**
   `docsys.yaml` names external commands under `tools`; `docsys check` runs them after its own checks and reports `tools/failed` or `tools/missing`.
-  The engine ships the sentence-per-line markdownlint rule, which this repository's markdownlint loads from the submodule; its test reads markdownlint-cli2's output under the pinned 0.17.2 and under 0.21.0.
+  The engine ships no Markdown linter rule: the one-sentence-per-line convention is rumdl's MD013, run by the tools template's `lint` recipe.
 - **Fiches.**
-  The engine's fiches on the ULID check, [referential integrity](https://github.com/Skl8em/docsys/blob/main/docs/referential-integrity.md), the [paired-change rule](https://github.com/Skl8em/docsys/blob/main/docs/paired-change.md), the [phase ledger and the phase-state check](https://github.com/Skl8em/docsys/blob/main/docs/phase-state.md) and the [vocabulary and its reader](https://github.com/Skl8em/docsys/blob/main/docs/vocabulary.md) and the [author tools](https://github.com/Skl8em/docsys/blob/main/docs/author-tools.md) are in `docsys/docs/`; `codifying/gate.md` and `codifying/schema-pipeline.md` keep what is this repository's.
+  The engine's fiches on the ULID check, [referential integrity](https://github.com/Skl8em/docsys/blob/main/docs/referential-integrity.md), the [paired-change rule](https://github.com/Skl8em/docsys/blob/main/docs/paired-change.md), the [phase ledger and the phase-state check](https://github.com/Skl8em/docsys/blob/main/docs/phase-state.md) and the [vocabulary and its reader](https://github.com/Skl8em/docsys/blob/main/docs/vocabulary.md), the [author tools](https://github.com/Skl8em/docsys/blob/main/docs/author-tools.md), the [runner](https://github.com/Skl8em/docsys/blob/main/docs/runner.md) and the [link check](https://github.com/Skl8em/docsys/blob/main/docs/links.md) are in `docsys/docs/`; [`codifying/gate.md`](../../../codifying/gate.md) keeps what is this repository's.
   This repository links to the engine's fiches by URL.
-- **Parity with `scripts/`.**
-  Run from a copy of this repository with a `docsys.yaml` in the engine's shape (the scope taken from the frontmatter ignore list; the register, paired-change and phases sections unchanged), `docsys check` reports no finding but the paired-change rule's own on the uncommitted configuration.
+- **The gate.**
+  This repository's gate is the tools template's `just check`, run inside the devShell by the pre-commit hook and by CI; its `test` step runs `uv run --locked docsys check`, which the VS Code task runs alone, its problem matchers reading the engine's output.
+  `docsys.yaml` is in the engine's shape; this repository's one check of its own, the problem matchers' fixtures, runs from `tools/` as a `tools:` entry.
+  The paired-change rule's mechanism is `docsys.yaml`, `justfile`, `project.just`, `tools/`, `.githooks/`, `.github/workflows/` and `flake.nix`; the submodule pointer is not mechanism.
+  `scripts/` and `schema/` are gone; five links from frozen records into them are allowed in `docsys.yaml`, each with its reason.
+- **The engine's check of itself** is ws4's, by the project owner's ruling.
 
 ## ws3 — The guided install
 
@@ -122,6 +126,9 @@ Delivers: `init` and `new`, with fixtures; the structuring and writing tutorials
 
 One command, gate green on the scaffold; `weft_spec.md` given its frontmatter by hand with `docsys new`'s defaults as a guide.
 Every friction met is recorded, not smoothed over in the moment.
+
+Before `weft`, the engine checks itself with `docsys`, settling [open point 6](open-points.md): a `docsys.yaml` of its own, `.venv/` excluded and `paired_change` with `src/` as mechanism and `docs/` and `README.md` as understanding, enforced on `main`; its README given the `axis` and `dominant-community` the project owner chooses; `docsys check` in its hook and CI.
+Run on the engine's documents with this repository's rules on 2026-10-21, it found two defects: `legacy/README.md` has no frontmatter, and the link check reads the example link that `docs/links.md` writes inside a code span as a dead link, as it does in any document.
 
 Delivers: an adoption record in this folder: what was run, what failed, what was changed because of it.
 

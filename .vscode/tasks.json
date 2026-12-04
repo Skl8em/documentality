@@ -3,32 +3,45 @@
   "tasks": [
     {
       "label": "docs: run the gate",
-      "detail": "every check in docsys.yaml (scripts/check.py); failures land in the Problems pane",
+      "detail": "docsys check, every check docsys.yaml configures; failures land in the Problems pane",
       "type": "shell",
-      "command": "python3 scripts/check.py",
+      "command": "if [ -z \"${TOOLS_DEVSHELL:-}\" ]; then exec nix develop --command uv run --locked docsys check; fi; exec uv run --locked docsys check",
       "group": "test",
       "problemMatcher": [
         {
           "owner": "docsys-gate",
-          "source": "gate",
           "fileLocation": ["relative", "${workspaceFolder}"],
+          "source": "docsys",
           "severity": "error",
           "pattern": {
-            "regexp": "^(?:  |PHASE (?:STATE|LEDGER): )?([A-Za-z0-9_.-]*/[A-Za-z0-9_./-]*|[A-Za-z0-9_.-]*\\.[A-Za-z]+):(\\d+)(?::(\\d+))?:?\\s+(.+)$",
+            "regexp": "^([^\\s:]+):(\\d+): ([a-z0-9-]+/[a-z0-9-]+): (.+)$",
             "file": 1,
             "line": 2,
-            "column": 3,
+            "code": 3,
             "message": 4
           }
         },
         {
           "owner": "docsys-gate",
-          "source": "gate",
           "fileLocation": ["relative", "${workspaceFolder}"],
+          "source": "docsys",
+          "severity": "warning",
+          "pattern": {
+            "regexp": "^  ([^\\s:]+):(\\d+): ([a-z0-9-]+/[a-z0-9-]+): (.+)$",
+            "file": 1,
+            "line": 2,
+            "code": 3,
+            "message": 4
+          }
+        },
+        {
+          "owner": "docsys-gate",
+          "fileLocation": ["relative", "${workspaceFolder}"],
+          "source": "docsys",
           "severity": "error",
           "pattern": {
             "kind": "file",
-            "regexp": "^(?:  |PHASE (?:STATE|LEDGER): )([A-Za-z0-9_.-]*/[A-Za-z0-9_./-]*|[A-Za-z0-9_.-]*\\.[A-Za-z]+):?\\s+(.+)$",
+            "regexp": "^docsys: (docsys\\.yaml): (.+)$",
             "file": 1,
             "message": 2
           }

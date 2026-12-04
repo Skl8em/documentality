@@ -18,7 +18,7 @@ Follow this to get the environment; the reasoning is in the Phase-09 [`plan.md`]
 ## Prerequisites
 
 - **Nix** with flakes enabled (`experimental-features = nix-command flakes`).
-- Nothing else: the shell provides `rumdl`, `python3` with `pyyaml`, and `uv`.
+- Nothing else: the shell provides `just`, `rumdl`, `python3`, `git` and `uv`; `uv` installs the Python packages, `docsys` among them, from `uv.lock`.
   Run everything below inside it; a tool of the same name installed elsewhere on the machine is not the pinned one.
 
 ## Enter the shell
@@ -35,12 +35,15 @@ If you use **direnv** (with `nix-direnv`), the committed [`../.envrc`](../.envrc
 ## Run the checks
 
 ```sh
-python3 scripts/check.py     # the full gate: frontmatter + ULID + links
+git submodule update --init      # once: the engine, docsys/
+just check                       # the gate: formatters, linters, type checks, the documentation checks, licences
+uv run --locked docsys check     # the documentation checks alone
 ```
 
-Our own validators under [`../scripts/`](../scripts/) are Python, and every one that reads frontmatter parses it as real YAML with `pyyaml`, pinned in the shell next to its interpreter.
+`docsys` is this repository's development dependency, installed editable from the submodule; `uv.lock` pins it with its Python packages, `pyyaml` among them, and `uv run --locked` installs them on first use.
 `rumdl` needs the shell too, because its version decides which lines are findings.
-`check.py` never runs from a stray global copy: started outside the shell, it re-runs itself under `nix develop`, and without nix it fails rather than run on other versions.
+The gate never runs from a stray global copy: every recipe refuses to run outside the shell, the hook and the editor's task enter it themselves when started outside it, and `--locked` refuses a lockfile that no longer matches `pyproject.toml`.
+[The gate](../codifying/gate.md) explains what it checks and in what order.
 
 In VS Code, the task `docs: run the gate` (*Terminal › Run Task*) runs the same command and puts each failure in the Problems pane, on the file and line it names.
 
@@ -52,7 +55,7 @@ To run the gate automatically before each commit, point git at the committed hoo
 git config core.hooksPath .githooks
 ```
 
-The [`../.githooks/pre-commit`](../.githooks/pre-commit) hook then runs `scripts/check.py` and blocks a commit that fails the gate.
+The [`../.githooks/pre-commit`](../.githooks/pre-commit) hook then runs `docsys check` and blocks a commit that fails the gate.
 
 ## Work on the engine, `docsys/`
 

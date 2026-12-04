@@ -41,6 +41,7 @@ markdown_rules:
     MD025: true
     MD033: false
     MD041: true
+    MD057: false
     MD060: false
 project_name: documentality
 prose_license: CC-BY-SA-4.0
