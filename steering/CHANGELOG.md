@@ -16,6 +16,11 @@ History of the documentation system itself.
 Append-only; each entry is dated-fixed.
 Design rationale for each line lives in the matching ADR — listed in the register [`ADR.md`](ADR.md), written in full in its [`phases/`](../phases/README.md) folder.
 
+## [v4.0-alpha.47] — The engine stays in Python, designed for a port
+
+- **Added:** a [review of the engine's speed](external-review/engine-performance.md), with its measurements, and [ADR-045](../phases/rush-to-mvp/phase-14-adoption/engine-language.md): the engine stays in Python, its design keeps a port cheap, and the Rust question reopens on the three triggers the record states.
+- **Planned:** the ULID check stops reading what the scope excludes, which costs every run and crashes on a Markdown file that is not UTF-8, as ws2's last track before it closes; the three other fixes the review names once the MVP closes ([roadmap](roadmap.md), *Parked*).
+
 ## [v4.0-alpha.46] — Markdown is linted by rumdl
 
 - **Changed:** the tools template moves to v0.5.0: `rumdl` replaces `markdownlint-cli2` as the Markdown gate, configured by `.rumdl.toml`, and the convention is the one ADR-021 states (one sentence per line, no break inside a sentence), which the gate now checks.
