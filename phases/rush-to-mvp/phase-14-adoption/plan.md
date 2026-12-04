@@ -47,6 +47,7 @@ Each is taken by the project owner and stated in full in [Rulings](rulings.md).
 - **Closing ws2** comes before ws1's remaining defects, CI first.
 - **A plan is divided** into workstreams, tracks, tasks and steps, each numbered when it starts.
 - **Strictness**: errors, warnings and exclusions are configurable, and the gap is reported.
+- **The engine's language and speed**: Python, designed for a port (ADR-045); the excluded-documents fix in ws2, the other three after the MVP.
 
 ## Workstreams
 

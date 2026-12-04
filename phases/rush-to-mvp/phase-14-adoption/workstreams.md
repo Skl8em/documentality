@@ -48,6 +48,8 @@ Fixtures first, against a throwaway adopter repository built by the test — the
 6. A `docsys` CLI: `docsys check` runs the configured gate, `docsys report` lists the documents not yet compliant.
    The schema ships inside the package.
 7. **The cross-package API is honoured from the start**, since every later package must read the same files ([`imagining/multi-ecosystem-distribution.md`](../../../imagining/multi-ecosystem-distribution.md)): `docsys.yaml` carries a format version, every finding carries a rule identifier beside its `fix:` clause, and the fixtures for the methodology's rules are data files (input documents and expected findings) rather than Python test code.
+8. **What the scope excludes is not read**, unless a reference names it ([review of the engine's speed](../../../steering/external-review/engine-performance.md), finding 4): the ULID check looks for an excluded record only when a reference is left unresolved, and an excluded file it cannot read never stops the run: it is named in the finding of the reference that was being looked for.
+   The engine's documentation points at [ADR-045](engine-language.md), the design for a port.
 
 Delivers: the `docsys` package, in its own repository, with fixtures; this repository consuming it; `codifying/` fiches updated in step.
 
@@ -63,6 +65,7 @@ The steps still to take are walked in [Closing ws2](ws2-closing.md).
   The configuration loader reads the format version, the scope, the root document and the optional `register`, `paired_change` and `phases` sections, listed key by key in [`codifying/docsys-configuration.md`](../../../codifying/docsys-configuration.md).
 - **Documents.**
   The documents are the Markdown files anywhere under the workspace but inside `.git`, filtered by the scope; git's index and `.gitignore` are not consulted, and the walk follows no symlink and skips a folder the scope leaves out wholly.
+  One check does not: the ULID check walks every excluded folder and parses each Markdown file in it, and stops with a traceback on one that is not UTF-8; item 8 fixes it.
   A workspace need not be a git repository.
 - **Checks.**
   Every check of `scripts/` that belongs to the engine is extracted, and each is stated case by case in `docsys/conformance/<check>.yaml`, which the package's tests run:

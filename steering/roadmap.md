@@ -56,6 +56,10 @@ It takes a place, and later a number, only by a ruling.
   `docsys explain <rule>` prints what a rule checks, why, and how to clear its finding, from text the package ships, built from the rule statements in the engine's `conformance/`: it works offline and matches the installed version, which a link to the engine's repository does not, and nothing is copied into the adopter's repository to drift.
   The MVP's adopters already know the system, so it can wait; the first adopter that does not will need it.
   The fiches in the engine's `docs/` stay in its repository: they are written for its maintainer.
+- **The engine's speed — once the MVP closes** (project owner, 2026-12-04).
+  Three fixes the [review of the engine's speed](external-review/engine-performance.md) measured, findings 1 to 3: the corpus loaded once and every check a function of it, the libyaml parser in place of the pure-Python one, and the paired-change check's reads of git batched into one process.
+  Together they are projected to take `docsys check` on this repository from about 2 s to about 0.4 s; the first is also what [ADR-045](../phases/rush-to-mvp/phase-14-adoption/engine-language.md) asks of the engine's design.
+  The review's fourth finding is fixed in Phase 14, in ws2.
 - **A utility for renaming documents and migrating identifiers** — renaming a document while rewriting every link to it, and giving a corpus its identifiers in bulk, are needs most documentation projects meet; `migrate_ids.py`, kept in the engine's `legacy/` folder, is the lead.
 - **Excluding submodules from the documents by default** (project owner, 2026-10-21).
   A submodule is another project, under its own steering and rules, so once the MVP closes a document is to be a Markdown file of the workspace's own tree, and a project opts a submodule in explicitly (a key of `scope`, named when it is designed).

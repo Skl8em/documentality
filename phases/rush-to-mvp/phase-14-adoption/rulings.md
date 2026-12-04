@@ -103,3 +103,9 @@ An adopter's existing documentation does not become compliant at once, and the g
 - **The gap is accounted for**: `docsys report` lists the exclusions with their reasons and counts, and `--documents` the excluded documents, and prints their count, so the reduction is visible over time.
 - **Each rule has a severity** — error, warning or off — configurable per rule in `docsys.yaml`, with the methodology's defaults.
   A rule the methodology states as a heuristic (the sentence-per-line rule, the "suspect pair") defaults to a warning.
+
+## The engine's language and speed
+
+Project owner, 2026-12-04, on the [review of the engine's speed](../../../steering/external-review/engine-performance.md).
+The engine stays in Python and is designed with a port in mind, by [ADR-045](engine-language.md), which also states when the Rust question reopens.
+Of the four fixes the review names, the ULID check's reading of excluded documents is fixed in ws2 before it closes, since it crashes on a Markdown file that is not UTF-8 in an excluded folder and reads every excluded folder on each run; the three others wait until the MVP closes ([roadmap](../../../steering/roadmap.md), *Parked*).

@@ -30,6 +30,7 @@ The rulings it carries out are in [Rulings](rulings.md); ws1's remaining defects
 | Track | Repositories | Done when |
 | --- | --- | --- |
 | `switch` | both | this repository's gate is `docsys check`, and `scripts/` and `schema/` are gone |
+| `excluded-scope` | engine, then the pointer here | the ULID check reads no excluded document unless a reference needs it, and the engine's docs point at ADR-045 |
 | close | both | the plan says ws2 is done, and both phase branches are pushed and green |
 
 The switch comes after the link allowance and the author tools because it deletes `scripts/`: frozen records' links into it need their allowance first, and the switch reseals ADR-037 with `docsys seal`.
@@ -83,6 +84,21 @@ The recommendation is to leave it out; the project owner rules.
 3. Run `docsys check` in the engine's hook and CI.
 
 This closes [open point 6](open-points.md); if the project owner prefers, it moves to ws4, beside `weft`.
+
+## What the scope excludes (`excluded-scope`)
+
+Item 8 of ws2 ([Workstreams](workstreams.md)), finding 4 of the [review of the engine's speed](../../../steering/external-review/engine-performance.md).
+In the engine, test first; then the submodule pointer here.
+
+1. Red first, as conformance cases of `ulids.yaml` where the behaviour is a rule, and as tests where it is a cost:
+   - an excluded folder holding a Markdown file that is not UTF-8, and no reference to it: the check passes;
+   - a reference to a record in an excluded folder still resolves, as today;
+   - a reference that resolves to no record, in scope or out, is still reported, and its finding names the excluded files that could not be read;
+   - an excluded folder is not read when every reference resolves in scope (a test that counts the files opened, not a timing).
+2. Change `ulids._outside` to look in the excluded documents only for references left unresolved, and never to stop on an excluded file it cannot read.
+3. Bring the `documents.py` docstring and the fiche on referential integrity in `docs/` to the new behaviour.
+4. Add to the engine's `docs/` a pointer to [ADR-045](engine-language.md): the engine is designed for a port, and the decision states the constraints.
+5. Check: the engine's tests and `docsys check` here pass; the review's 3,000-file case runs the check in about the time it takes without the folder.
 
 ## Close ws2
 
