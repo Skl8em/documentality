@@ -15,13 +15,7 @@ Where Phase 14 stands and what a new thread does first.
 It holds state, not history: what changed is in the commits, what was decided is in [Rulings](rulings.md) and [Open points](open-points.md).
 Rewrite it, never append, when the next thing to do changes.
 
-Last updated: 2026-12-03, the tools template at v0.7.0 (rumdl, MD076 tight, a licence per kind of file) is merged into `ph14-adoption` in both repositories; ws2's `switch` track waits to be combined with the adoption.
-
-## One thing this phase must not forget
-
-**Close ADR-021's [open point 7](open-points.md).**
-The gate now enforces what the ADR states (one sentence per line, checked by rumdl), so the resolution is to record that in the open point, not a new ADR.
-The seventeen sealed records excluded from the lint stay as they are until the owner re-seals them or decides they stay as written.
+Last updated: 2026-12-04, the tools template at v0.7.0 (rumdl, MD076 tight, a licence per kind of file) is merged into `ph14-adoption` in both repositories; ws2's `switch` track waits to be combined with the adoption.
 
 ## Where the work stands
 
@@ -47,7 +41,6 @@ Then ws1's remaining defects, then ws3, per [the plan](plan.md).
 
 ## Waits on the user
 
-- The sealed records' fate (the item above).
 - The route for combining the `switch` track with the adoption (merge or rebase).
 - The word to push, at the close of ws2.
 - [Open point 5](open-points.md), `weft`'s functions and provenance map, which blocks ws4.

@@ -44,7 +44,7 @@ Four reasons recur.
 3. **A generated input is verified before its consumers.**
    `schema-drift` runs before anything that loads `frontmatter-rules.json`.
 4. **A check's fixtures run before the corpus run they gate** — `frontmatter-parser`, `ulid-test`.
-   The line-break rule (`sembr-sentence-end`) is the exception for now: the tools template ships it, and its fixtures run in the template's suite, not in this gate.
+   The line-break rule is the exception: it is rumdl's MD013 in `sentence-per-line` mode, tested in rumdl's own suite, not in this gate.
    A green corpus says nothing if the check has stopped detecting anything, so proof that it still detects comes first.
 
 **The order is diagnostic, not protective.**

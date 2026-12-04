@@ -64,25 +64,17 @@ Blocking: no.
 
 ## 7. The line-break convention: ADR-021 and the gate
 
-Raised 2026-12-01, when this repository took version 0.4.0 of the tools template.
-[ADR-021](../../refoundation/phase-06-refoundation/ADR-021-line-breaks.md) says Markdown is written one sentence per line.
-The gate used to enforce that with the engine's own rule, which also flagged a sentence broken across lines.
-It now runs the template's rule, which enforces [Semantic Line Breaks](https://sembr.org/) rules 4 and 9 only: a break after each sentence, none inside a hyphenated word.
-A break inside a sentence is the author's choice.
-So ADR-021 states a stricter convention than the gate checks.
-The decision to loosen it was the project owner's, on 2026-12-01; no record of it exists yet.
+[ADR-021](../../refoundation/phase-06-refoundation/ADR-021-line-breaks.md) says Markdown is written one sentence per line, no break inside a sentence.
+The gate enforces that since the tools template v0.7.0: rumdl's MD013 in `sentence-per-line` mode, which also joins a sentence broken across lines (`.rumdl.toml`).
+The ADR and the gate agree, so neither changes.
 
-Settled by one of two acts, both the owner's:
+The long-term aim is [Semantic Line Breaks](https://sembr.org/), which rumdl does not implement: it checks one sentence per line and nothing finer.
+For now rumdl's speed wins over the finer convention, and the ADR is not violated, since it asks for one sentence per line only.
 
-- A new ADR supersedes ADR-021 with the looser convention.
-  ADR-021 is accepted and sealed, so recording `superseded-by` on it changes its seal, which is re-sealed deliberately, not by a tool run unasked.
-- Or the stricter rule returns: the engine still ships it (`docsys/src/docsys/markdownlint/sentence-per-line.js`, tested in its own suite), and `markdown_custom_rules` in `.copier-answers.yml` loads it again next to the template's.
+Seventeen sealed records stay excluded from the lint (`.rumdl.toml`, `exclude`), because splitting a line would break their seals.
+They stay as written until the owner re-seals them or decides they stay so.
 
-What the change already did here:
-
-- 29 lines in 15 open files were split at a sentence end, whitespace only.
-- Four sealed records are excluded from markdownlint, because splitting a line would break their seals: ADR-023, ADR-025, `phases/refoundation/phase-09-tooling/ulid-identifiers.md` and `phases/refoundation/phase-10-schema/README.md`.
-  They stay excluded until the owner re-seals them or decides they stay as written.
-- The gate's description (`docsys.yaml`, [the gate](../../../codifying/gate.md)) names the template's rule.
+Set aside: watch rumdl's releases, and put the point back on the table when it implements sembr.
+The convention then moves from one sentence per line to sembr, which probably means a new ADR superseding ADR-021.
 
 Blocking: no.
