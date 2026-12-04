@@ -39,7 +39,7 @@ SPDX-License-Identifier = "GPL-3.0-or-later"
 path = [
   "writing/forces/**/template.md",
   "docsys.yaml",
-  ".markdownlint-cli2.jsonc",
+  ".rumdl.toml",
   ".gitignore",
   ".vscode/**",
   ".claude/**",

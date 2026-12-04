@@ -43,7 +43,7 @@ The tooling separates by rate of change ([`engine-config-seam.md`](../phases/ref
 
 | Home | What lives there | Read |
 | --- | --- | --- |
-| **engine** — [`docsys`](https://github.com/Skl8em/docsys), mounted at `docsys/` | the checks, the commands and the markdownlint rule: behaviour any project using this system runs unchanged | the engine's fiches below |
+| **engine** — [`docsys`](https://github.com/Skl8em/docsys), mounted at `docsys/` | the checks and the commands: behaviour any project using this system runs unchanged | the engine's fiches below |
 | **methodology** — the engine's `src/docsys/schema/frontmatter-rules.yaml` | the frontmatter vocabulary, its enums, each optional field's reason | [the vocabulary fiche](https://github.com/Skl8em/docsys/blob/main/docs/vocabulary.md) |
 | **instance** — `docsys.yaml`, and `tools/` | what is out of scope, its register's shape, where its phase ledger is, where the paired-change rule bites, which tools run after the checks; this repository's own checks | [the gate](gate.md) |
 
@@ -66,5 +66,5 @@ How the engine works inside is explained with it, in its `docs/` folder, for the
 - [`vocabulary`](https://github.com/Skl8em/docsys/blob/main/docs/vocabulary.md) — why the vocabulary is YAML with a reason per field, why it is never loaded through a bare `safe_load`, what the frontmatter check knows beyond it, and which statuses close a record.
 - [`author-tools`](https://github.com/Skl8em/docsys/blob/main/docs/author-tools.md) — why the author's commands write what the checks verify, and where each refuses.
 
-Still to write, in `docsys`'s `docs/`: the fixity check, and the sentence-per-line markdownlint rule.
+Still to write, in `docsys`'s `docs/`: the fixity check.
 The environment the gate runs in is an `instruct` document, [`steering/environment.md`](../steering/environment.md), not a fiche.

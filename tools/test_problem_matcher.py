@@ -94,7 +94,7 @@ FAILURES: Final = [
     ),
     # A finding on docsys.yaml itself: a tool that failed, an allowance that outlived its reason.
     Case(
-        "docsys.yaml:1: tools/failed: the tool `markdownlint` exited with status 1 — fix: read what it printed",
+        "docsys.yaml:1: tools/failed: the tool `rumdl` exited with status 1 — fix: read what it printed",
         FINDING,
         "docsys.yaml",
         "1",
@@ -136,7 +136,6 @@ NOT_FAILURES: Final = [
     # The devShell's banner, printed when the hook or the task enters the shell.
     "warning: Git tree '/home/u/documentation-system' is dirty",
     "documentation-system devShell:",
-    "  markdownlint-cli2 v0.17.2 (markdownlint v0.37.4)",
     "  v22.20.0  |  Python 3.12.12  |  uv 0.7.22",
     "docsys 0.1.0.dev0: workspace /home/u/documentation-system",
     "warnings (3), reported without failing the run:",
@@ -146,16 +145,7 @@ NOT_FAILURES: Final = [
     "docsys: no docsys.yaml in /home/u or any directory above it — fix: run `docsys init` at the root",
     # The second line of a YAML error in a refused configuration.
     '  in "/home/u/documentation-system/docsys.yaml", line 2, column 1) — fix: correct the line it names.',
-    "=== markdownlint ===",
-    "markdownlint-cli2 v0.17.2 (markdownlint v0.37.4)",
-    "Finding: **/*.md !theorising/**",
-    "Linting: 127 file(s)",
-    "Summary: 0 error(s)",
     # This repository's own checks, run as tools.
-    "=== editor-markdownlint ===",
-    "EDITOR MARKDOWNLINT: 1 disagreement(s)",
-    "  the extension davidanson.vscode-markdownlint v0.62.1 bundles markdownlint-cli2 0.23.2 — fix: …",
-    "Editor markdownlint OK (davidanson.vscode-markdownlint v0.59.0 bundles markdownlint-cli2 0.17.2)",
     "ok    a stem equal to the slug passes",
     "FAIL  a stem that is not the slug: expected ['filename stem'] on a/other.md",
     "problem matcher: all 33 cases pass",

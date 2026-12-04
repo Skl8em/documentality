@@ -192,7 +192,7 @@ A rule that no check has is refused, with the rules that exist in the message.
 
 ### `tools`
 
-External commands that `docsys check` runs after its own checks, for what needs a program `docsys` does not carry, such as a Markdown linter that needs Node.
+External commands that `docsys check` runs after its own checks, for what needs a program `docsys` does not carry, such as a Markdown linter.
 
 | Key | Value |
 | --- | --- |
@@ -201,8 +201,8 @@ External commands that `docsys check` runs after its own checks, for what needs 
 
 ```yaml
 tools:
-  - name: markdownlint
-    command: [markdownlint-cli2]
+  - name: rumdl
+    command: [rumdl, check]
 ```
 
 The tools run in order, from the workspace, and a failing tool does not stop the next.

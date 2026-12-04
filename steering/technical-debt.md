@@ -29,12 +29,12 @@ The other direction, `<slug>-<ulid>.md`, has no command: `migrate_ids.py` is par
 
 ## Linter-grandfathered content
 
-**What:** `phases/naive-sketch/**` (pre-ADR-021 records), `imagining/**` (proposals and informal notes), and the blind-test transcripts are excluded from markdownlint, and all but `imagining/**` from the engine's checks.
+**What:** `phases/naive-sketch/**` (pre-ADR-021 records), `imagining/**` (proposals and informal notes), and the blind-test transcripts are excluded from rumdl, and all but `imagining/**` from the engine's checks.
 
 **Why:** they predate the current conventions or are not authored prose; forcing them into compliance would be churn without value.
 
 **How to resolve:** bring a file into the catalogue (frontmatter + one-sentence-per-line) and remove it from the ignore lists when it stops being historical/informal — case by case, not in bulk.
-There are two lists: `scope.exclude` in [`docsys.yaml`](../docsys.yaml) for the engine's checks, and `.markdownlint-cli2.jsonc` for markdownlint, which reads only its own config; nothing checks that they agree.
+There are two lists: `scope.exclude` in [`docsys.yaml`](../docsys.yaml) for the engine's checks, and `exclude` in [`.rumdl.toml`](../.rumdl.toml) for rumdl, which reads only its own config; nothing checks that they agree.
 
 ## Unsealed frozen records
 
@@ -84,7 +84,7 @@ Move the frozen definition into the engine's vocabulary, and retire the guard, w
 
 **Why left open:** the first is what any co-occurrence rule costs and only a reader can close it; the second is a property of git hooks, which are not versioned into a clone (a clone must opt in); the third is the price of not blocking work in progress, chosen in ADR-040; the fourth: the cost of accounting for a moved `since` is new and unmeasured; the last awaits evidence.
 
-**How to resolve:** the plan's table names the step for each — the hook is enabled in the author's clone, and T4 (its first real use) showed it ran the gate on every commit and blocked nothing, so it has not yet been seen to catch a violation — the project owner's verdict on it is still open; the merge-time cost is observed on Phase 12's own merge in T5; the `docsys.yaml` gap is closed (T6 split the ledger into `steering/phases.yaml` and listed `docsys.yaml` as mechanism); the markdownlint rule is the engine's now, and is paired there; the account for a moved `since` is open point 11 in the plan; `enforce_on` is settled (T6(b) fails when no listed branch exists); the first is a phase-close re-read by a person.
+**How to resolve:** the plan's table names the step for each — the hook is enabled in the author's clone, and T4 (its first real use) showed it ran the gate on every commit and blocked nothing, so it has not yet been seen to catch a violation — the project owner's verdict on it is still open; the merge-time cost is observed on Phase 12's own merge in T5; the `docsys.yaml` gap is closed (T6 split the ledger into `steering/phases.yaml` and listed `docsys.yaml` as mechanism); the line-break rule is rumdl's now, and is tested in its own suite; the account for a moved `since` is open point 11 in the plan; `enforce_on` is settled (T6(b) fails when no listed branch exists); the first is a phase-close re-read by a person.
 
 ## Synchronic documents that narrate their own history
 

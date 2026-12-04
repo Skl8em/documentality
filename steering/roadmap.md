@@ -64,8 +64,6 @@ It takes a place, and later a number, only by a ruling.
 - **Excluding submodules from the documents by default** (project owner, 2026-10-21).
   A submodule is another project, under its own steering and rules, so once the MVP closes a document is to be a Markdown file of the workspace's own tree, and a project opts a submodule in explicitly (a key of `scope`, named when it is designed).
   Until then every Markdown file but inside `.git` is a document, a submodule's included, because the engine, mounted here as `docsys/`, is to fall under the rules of this repository.
-- **Moving markdownlint past 0.17.2**, the version nixos-25.05 pins: the gate and the editor's extension must run one version, and today no release of the extension bundles the version a newer nixpkgs pins (nixos-25.11: 0.18.1; the extension's 0.62.1 bundles 0.23.2).
-  Staying breaks nothing: the sentence-per-line rule reports the same findings under 0.21.0.
 - **Dividing a plan into any number of levels** (project owner, 2026-10-21).
   A plan is divided into four named levels below the phase — workstream, track, task, step ([`CONTRIBUTING.md`](CONTRIBUTING.md)) — and naming them suggests kinds of work where there are only finer divisions of one plan.
   A scheme that divides a plan as deep as the work needs, with branches to match, is to be designed once the MVP closes.
