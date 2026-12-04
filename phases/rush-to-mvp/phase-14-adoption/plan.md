@@ -57,7 +57,7 @@ A status is at most five words and replaces the previous one; anything longer go
 | # | Workstream | Status |
 | --- | --- | --- |
 | ws1 | Fix what the kit will teach | not started |
-| ws2 | The engine as a package, `docsys` | in progress |
+| ws2 | The engine as a package, `docsys` | done |
 | ws3 | The guided install | not started |
 | ws4 | Install on `weft` | not started |
 | ws5 | Close the phase | not started |

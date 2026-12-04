@@ -16,6 +16,13 @@ History of the documentation system itself.
 Append-only; each entry is dated-fixed.
 Design rationale for each line lives in the matching ADR — listed in the register [`ADR.md`](ADR.md), written in full in its [`phases/`](../phases/README.md) folder.
 
+## [v4.0-alpha.49] — ws2 is done: the ULID check stops reading what the scope excludes
+
+- **Changed:** the engine's ULID check opens an excluded document only to resolve a reference that nothing in scope answers, and an excluded file it cannot read, a Markdown file that is not UTF-8, no longer stops the run: the finding of a reference that still resolves to nothing names it.
+  On 3,000 excluded files the check takes 0.004 s where it took 0.85 s.
+- **Added:** a pointer from the engine's runner fiche to [ADR-045](../phases/rush-to-mvp/phase-14-adoption/engine-language.md).
+- **Changed:** ws2, the engine as a package, is done; both phase branches are pushed.
+
 ## [v4.0-alpha.48] — The engine stays in Python, designed for a port
 
 - **Added:** a [review of the engine's speed](external-review/engine-performance.md), with its measurements, and [ADR-045](../phases/rush-to-mvp/phase-14-adoption/engine-language.md): the engine stays in Python, its design keeps a port cheap, and the Rust question reopens on the three triggers the record states.

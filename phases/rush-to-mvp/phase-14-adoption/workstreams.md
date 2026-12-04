@@ -56,7 +56,7 @@ Delivers: the `docsys` package, in its own repository, with fixtures; this repos
 ### Where ws2 stands
 
 Each bullet states what holds now; a step that changes it rewrites its bullet.
-The steps still to take are walked in [Closing ws2](ws2-closing.md).
+ws2 is done; how it was closed is in [Closing ws2](ws2-closing.md).
 
 - **Where the engine is.**
   [`Skl8em/docsys`](https://github.com/Skl8em/docsys), mounted here at `docsys/` and declared in this repository's `pyproject.toml` as an editable development dependency.
@@ -65,7 +65,7 @@ The steps still to take are walked in [Closing ws2](ws2-closing.md).
   The configuration loader reads the format version, the scope, the root document and the optional `register`, `paired_change` and `phases` sections, listed key by key in [`codifying/docsys-configuration.md`](../../../codifying/docsys-configuration.md).
 - **Documents.**
   The documents are the Markdown files anywhere under the workspace but inside `.git`, filtered by the scope; git's index and `.gitignore` are not consulted, and the walk follows no symlink and skips a folder the scope leaves out wholly.
-  One check does not: the ULID check walks every excluded folder and parses each Markdown file in it, and stops with a traceback on one that is not UTF-8; item 8 fixes it.
+  The ULID check opens an excluded document only to resolve a reference nothing in scope answers, and one it cannot read is named in the finding of the reference that was being looked for.
   A workspace need not be a git repository.
 - **Checks.**
   Every check of the old gate that belongs to the engine is the engine's, and each is stated case by case in `docsys/conformance/<check>.yaml`, which the package's tests run:
